@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Все посты</h2>
+  <a href="{% url 'post-add' %}" class="btn btn-primary mb-3">Добавить пост</a>
+  <ul class="list-group">
+    {% for post in object_list %}
+    <li class="list-group-item">
+      <a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a>
+      <small class="text-muted">Автор: {{ post.author }}</small>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
